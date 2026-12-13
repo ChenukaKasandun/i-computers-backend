@@ -8,6 +8,7 @@ import jwt from "jsonwebtoken";
 import productRouter from "./routes/ProductRouter.js";
 import cors from "cors";
 import dotenv from "dotenv";
+import orderRouter from "./routes/orderRouter.js";
 // Load the values of dotenv file
 dotenv.config();
 
@@ -59,6 +60,8 @@ app.use((req, res, next) => {
 app.use("/api/users", userRouter);
 // plug the productRouter
 app.use("/api/products", productRouter);
+// pulg the OrderRuter
+app.use("/api/orders", orderRouter);
 
 // Arrow Function
 app.listen(5000, () => {
